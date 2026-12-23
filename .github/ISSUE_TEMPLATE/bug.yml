@@ -1,0 +1,25 @@
+name: Something doesn't work / Bir şey çalışmıyor
+description: In English or Turkish. Türkçe ya da İngilizce yazabilirsin.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Leave out task names, notes and thoughts you want to keep to yourself, in pictures too.
+        Kayıtları herkes görebilir. Kendine saklamak istediğin iş adlarını, notları ve düşünceleri yazma, resimlerde de gösterme.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? / Ne oldu, ne bekliyordun?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too? / Biz nasıl görebiliriz?
+      placeholder: "1. Start a session / Seansı başlat\n2. …"
+  - type: textarea
+    id: support
+    attributes:
+      label: Support info / Destek bilgisi
+      description: "Settings > About > Copy support info. Ayarlar > Hakkında > Destek bilgisini kopyala."
+      render: text

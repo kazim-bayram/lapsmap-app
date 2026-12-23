@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mac için DEHB dostu pomodoro sayacı | Lapsmap</title>
+<meta name="description" content="Nerede kaldığını soran, dikkatini dağıtan düşünceyi senin yerine tutan ve nasıl çalıştığını gösteren Mac pomodoro sayacı. Üye olmadan 5 dakika dene.">
+<link rel="canonical" href="https://kazim-bayram.github.io/lapsmap-app/tr/">
+<link rel="alternate" hreflang="en" href="https://kazim-bayram.github.io/lapsmap-app/">
+<link rel="alternate" hreflang="tr" href="https://kazim-bayram.github.io/lapsmap-app/tr/">
+<link rel="alternate" hreflang="x-default" href="https://kazim-bayram.github.io/lapsmap-app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lapsmap">
+<meta property="og:title" content="Şu an neyi erteliyorsun?">
+<meta property="og:description" content="Ertelediğin işi yaz, 5 dakika başlasın.">
+<meta property="og:url" content="https://kazim-bayram.github.io/lapsmap-app/tr/">
+<meta property="og:image" content="https://kazim-bayram.github.io/lapsmap-app/assets/share-tr.png">
+<meta property="og:image:alt" content="Lapsmap. Şu an neyi erteliyorsun?">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kazim-bayram.github.io/lapsmap-app/#org", "name": "Lapsmap", "url": "https://kazim-bayram.github.io/lapsmap-app/", "logo": "https://kazim-bayram.github.io/lapsmap-app/assets/icon-512.png"}, {"@type": "SoftwareApplication", "@id": "https://kazim-bayram.github.io/lapsmap-app/#app", "name": "Lapsmap", "url": "https://kazim-bayram.github.io/lapsmap-app/tr/", "description": "Nerede kaldığını soran, dikkatini dağıtan düşünceyi senin yerine tutan ve nasıl çalıştığını gösteren Mac pomodoro sayacı. Üye olmadan 5 dakika dene.", "applicationCategory": "ProductivityApplication", "operatingSystem": "macOS 26", "inLanguage": ["en", "tr"], "image": "https://kazim-bayram.github.io/lapsmap-app/assets/icon-512.png", "publisher": {"@id": "https://kazim-bayram.github.io/lapsmap-app/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<div class="hero">
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="../assets/icon.svg" width="40" height="40" alt="">Lapsmap</a>
+    <nav aria-label="Site"><a href="demo.html">Demo</a><a class="more" href="#how">Nasıl çalışıyor?</a><a class="more" href="#insights">Sana ne gösteriyor?</a><a class="more" href="#faq">Sorular</a><a class="more" href="#contact">İletişim</a><a class="more" href="#list">Çıkınca haber al</a><a href="../" lang="en" hreflang="en">English</a></nav>
+  </header>
+  <main id="main" class="wrap try">
+    <div id="try" data-now="az önce" data-over="Süre doldu. Nerede kaldın?" data-kept="{n} tanesi bekliyor. İşine dön." data-done="Hallettim" data-drop="Önemi kalmadı" data-sum="{m} düşünceden {n} tanesinin önemi kalmamış. Mac'te bunlar birikir, böylece kaçının gerçekten önemli olduğunu görürsün.">
+      <form id="ask" class="panel">
+        <h1><label for="task">Şu an neyi erteliyorsun?</label></h1>
+        <div class="line"><input id="task" type="text" maxlength="80" autocomplete="off" placeholder="ör. tezin 3. bölümü"><button class="dark">5 dakika başlat</button></div>
+        <p class="hint">Süre dolunca tek bir şey soracak: Nerede kaldın? Yarın bu sayfayı açtığında cevabın burada olacak.</p>
+        <p>Üye olman gerekmiyor. Yazdığın, bu tarayıcıdan dışarı çıkmaz.</p>
+        <noscript><p>Bu deneme sayacı için tarayıcında JavaScript açık olmalı.</p></noscript>
+      </form>
+      <div id="run" class="panel" hidden>
+        <p id="run-task" class="task"></p>
+        <p id="clock" class="clock" role="timer">5:00</p>
+        <div class="line"><button id="early" class="dark" type="button">Erken bitir</button></div>
+        <form id="think"><label for="mind">Aklına bir şey mi geldi?</label><div class="line"><input id="mind" type="text" maxlength="120" autocomplete="off" placeholder="ör. faturanın son günü ne zaman?"><button class="plain">Buraya bırak</button></div><p id="kept" role="status">Enter'a bas, işine dön. Seans bitince karşına çıkar.</p></form>
+        <p class="hint">Bu sekmeyi açık bırak, işine dön. Süre sekmenin adında da görünüyor.</p>
+      </div>
+      <form id="stop" class="panel" hidden>
+        <p id="stop-task" class="task"></p>
+        <h2><label for="note">Dur. Nerede kaldın?</label></h2>
+        <div class="line"><input id="note" type="text" maxlength="160" autocomplete="off" placeholder="ör. 3.2 bitti, sırada tablo var"><button class="dark">Notu bırak</button></div>
+        <p class="hint">Ne yaptığını değil, sırada ne olduğunu yaz.</p>
+      </form>
+      <div id="back" class="panel" hidden>
+        <p class="task">Kaldığın yer: <span id="back-task"></span></p>
+        <p id="said" class="said"></p>
+        <div id="minds" hidden><p class="task">Çalışırken aklına bunlar geldi:</p><ul></ul><p id="sum" role="status"></p></div>
+        <div class="line"><button id="again" class="dark" type="button">Buradan devam et, 5 dk</button><button id="clear" class="plain" type="button">Sil, başka iş yaz</button></div>
+        <p id="close" class="hint">Şimdi sekmeyi kapat. Yarın ya da haftaya aç, bu cümle burada olacak.</p>
+        <p class="hint">Lapsmap bunu Mac'inde her iş için ayrı ayrı yapıyor. <a href="#list">Çıkınca haber al</a></p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section id="how" class="wrap block">
+  <h2>Mac'te sen hatırlamadan soruyor.</h2>
+  <div class="shots">
+      <div class="shot"><div class="pic"><img src="../assets/app-resume-tr.webp" width="420" height="196" loading="lazy" alt="Uygulamanın penceresi: 2 dakika kaldı, toparla. Nerede kaldın?"></div><div><h3>Zil çalmadan 2 dakika önce sorar.</h3><p>Zil çaldığında kafan çoktan başka yerdedir. O yüzden soru, iş hâlâ aklındayken gelir. Bir cümle yaz, Enter'a bas, kalan iki dakikaya devam et.</p></div></div>
+      <div class="shot"><div class="pic"><img src="../assets/app-box-tr.webp" width="420" height="207" loading="lazy" alt="Üstte tek satırlık kutu: Elektrik faturasının son günü ne zaman? Altta seans bitince çıkan liste: Kediler neden mırlar, Anneme doğum günü hediyesi al. Her birinin yanında dört düğme var."></div><div><h3>Aklına başka bir şey mi geldi? Yaz, işine dön.</h3><p>Bir fatura, bir doğum günü, birden merak ettiğin bir şey. ⇧⌥Boşluk'a bas, tek satır yaz, Enter'a bas. Çalıştığın pencere yerinde kalır. Seans bitince hepsi önüne gelir: hallet, bugünün planına ekle ya da önemi kalmadıysa geç.</p></div></div>
+      <div class="shot"><div class="pic"><img src="../assets/app-start-tr.webp" width="380" height="227" loading="lazy" alt="Uygulamanın başlangıç ekranı. Kaldığın yer: 3.2 bitti. Sırada: 2019 grafiğinin kaynağını bul."></div><div><h3>İşi seçince notun Başlat düğmesinin üstünde.</h3><p>"Tez, 3. bölüm" yazdığın anda en son bıraktığın cümle çıkar. İki gün önce ne yaptığını bulmak için belgeyi baştan okumazsın.</p></div></div>
+      <div class="shot"><div class="pic"><img src="../assets/app-idle-tr.webp" width="420" height="158" loading="lazy" alt="Uygulamanın penceresi: 17 dakika boştaydın. Bu süre odak sayılsın mı?"></div><div><h3>Çay almaya gittin, 17 dakika sonra döndün.</h3><p>5 dakika klavyeye ve fareye dokunmazsan sayaç kendini durdurur. Dönünce sorar: O süre odak mıydı? Kâğıttan okuyorduysan say, mutfaktaysan sayma.</p></div></div>
+  </div>
+  <p class="small after">Ekranlar uygulamanın kendisinden, notlar örnek.</p>
+  <p class="after"><a class="btn" href="demo.html">Uygulamayı tarayıcında dene</a></p>
+</section>
+
+<section id="insights" class="wrap block tight">
+  <h2>Birkaç hafta sonra aslında nasıl çalıştığını görürsün.</h2>
+  <p class="lede">Sayılar kendi seanslarından çıkar ve Mac'inde kalır. Aşağıdakiler örnek.</p>
+  <div class="facts">
+    <div class="fact"><div><h3>En çok hangi saatte iş çıkarıyorum?</h3><p>Saat saat odaklandığın dakikalar. Bu örnekte yaklaşık yarısı 9 ile 12 arasında. Demek ki zor bölümün yeri sabah, e-postalar öğleden sonraya kalabilir.</p></div><img src="../assets/app-hours-tr.webp" width="416" height="212" loading="lazy" alt="Grafik: saatlere göre odak, en yüksek saat sabah 10."></div>
+    <div class="fact"><div><h3>Süre tahminlerim ne kadar şaşıyor?</h3><p>Başlamadan önce işin kaç dakika süreceğini yaz. Bu örnekte 71 tahminin %40'ı gerçek süreye %20'den fazla şaşmamış. Gelecek haftanın planını buna göre yaparsın.</p></div><img src="../assets/app-guess-tr.webp" width="416" height="152" loading="lazy" alt="Tahmin isabeti: 71 tahminin yüzde 40'ı yüzde 20 içinde, plan isabeti yüzde 58."></div>
+    <div class="fact"><div><h3>O düşünceler gerçekten önemli miydi?</h3><p>Kutuya yazdığın her şey sayılır. Bu örnekte %57'sinin seans bittiğinde önemi kalmamış.</p></div><img src="../assets/app-minds-tr.webp" width="416" height="234" loading="lazy" alt="Aklına gelenler: 30 düşünce yazılmış, yüzde 57'sinin önemi kalmamış, yüzde 23'ü halledilmiş, yüzde 20'si plana ya da listeye eklenmiş."></div>
+    <div class="fact"><div><h3>En çok ne zaman dağılıyorum?</h3><p>İzin verirsen uygulama ara ara "Odakta mısın?" diye sorar. Cevaplarından belli saatlerde, belli bir dakikadan sonra ya da bir iş türünde daha çok dağılıp dağılmadığını ve seni en çok neyin kopardığını çıkarır. Her satırda kaç cevaba dayandığı yazar. 20 cevaptan azı varsa bekler. Öne çıkan bir şey yoksa onu da söyler.</p></div><img src="../assets/app-profile-tr.webp" width="416" height="326" loading="lazy" alt="Çalışma profilin: sabahları daha az dağıldın, yüzde 13, diğer saatlerde yüzde 50. 20. dakikadan sonra daha çok dağıldın, yüzde 63, öncesinde yüzde 25. En sık sebep: telefon."></div>
+  </div>
+</section>
+
+<section class="wrap block tight">
+  <h2>Kâğıt da olur. Farkı şu.</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Kâğıt da olur. Farkı şu."><table>
+<thead><tr><td></td><th scope="col">Kâğıt</th><th scope="col">Sıradan sayaç</th><th scope="col">Lapsmap</th></tr></thead>
+<tbody>
+<tr><th scope="row">Aklına geleni senin yerine tutar</th><td>Elindeyse</td><td>Genelde hayır</td><td>Evet, her yerden</td></tr>
+<tr><th scope="row">Nerede kaldığını sana sorar</th><td>Hayır</td><td>Genelde hayır</td><td>Evet, bitmeden 2 dk önce</td></tr>
+<tr><th scope="row">Aynı işe dönünce notu gösterir</th><td>Kâğıdı bulursan</td><td>Genelde hayır</td><td>Evet, hemen</td></tr>
+<tr><th scope="row">Masadan kalkınca durur</th><td>Hayır</td><td>Bazıları</td><td>Evet, 5 dk sonra</td></tr>
+<tr><th scope="row">Dağıldığını fark eder</th><td>Hayır</td><td>Bazıları site engeller</td><td>İzin verirsen ara ara sorar</td></tr>
+<tr><th scope="row">İşin genelde ne kadar sürdüğünü söyler</th><td>Hayır</td><td>Genelde hayır</td><td>Evet, 5 benzer işten sonra</td></tr>
+<tr><th scope="row">Çalıştığı yer</th><td>Her yerde</td><td>Genelde telefon</td><td>Mac'in menü çubuğu</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="faq" class="wrap block tight">
+  <h2>İlk soracakların</h2>
+  <dl class="qa">
+<div><dt>Kaç para?</dt><dd><strong>Sayaç, notlar, aklına gelenler kutusu, müzik, oyun ve yukarıda gördüğün sayılar ücretsiz.</strong>Süre sınırı yok, abonelik yok. Oyun, sen açana kadar kapalı durur. Uzun dönem ise tek seferlik ödeme olacak: aynı soruların bir yıllık cevabı, her ay için bir rapor, kendi günlerinle yapacağın deneyler ve akıllı hatırlatma.</dd></div>
+<div><dt>Ne zaman kullanabilirim?</dt><dd><strong>Demoyu şimdi tarayıcında deneyebilirsin.</strong><a href="demo.html">Özelliklerin neredeyse hepsi içinde</a>, veriler uydurma. Mac uygulaması için henüz tarih açıklamadık. <a href="#list">Projeyi takip et</a>, ilk sürüm çıkınca GitHub sana haber versin.</dd></div>
+<div><dt>Hangi Mac gerekiyor?</dt><dd><strong>macOS 26 ya da sonrası yüklü bir Mac.</strong>Lapsmap menü çubuğunda durur, çalışırken tek tık uzağındadır. İstersen Mac açılınca kendiliğinden açılır.</dd></div>
+<div><dt>Hangi dillerde?</dt><dd><strong>Türkçe ve İngilizce.</strong>Mac'inin diline uyar. İstersen dili ayarlardan kendin seçersin.</dd></div>
+<div><dt>25 dakika bana uymuyorsa?</dt><dd><strong>5 dakikayla başla ya da 25'ten sonra devam et.</strong>"Sadece 5 dk" düğmesi Başlat'ın hemen yanında. Süre dolunca molaya geçmek yerine 5, 10 ya da 15 dakika ekleyebilirsin. Normal süreyi de sen belirlersin. <a href="pomodoro-dehbde-ise-yarar-mi.html">Araştırmalar pomodoro ve DEHB için ne diyor?</a></dd></div>
+<div><dt>Beni bildirimle bunaltır mı?</dt><dd><strong>Odak soruları ancak izin verirsen gelir.</strong>İlk seansından sonra sorar: İki hafta boyunca, günde en çok dört kez "Odakta mısın?" diye sorayım mı? Bir seansta birden fazla sormaz, iki hafta dolunca kendiliğinden bırakır. Akıllı hatırlatma sen açana kadar kapalıdır, açınca da mini sayaçta sessizce belirir. İkisini de ayarlardan istediğin an kapatabilirsin.</dd></div>
+<div><dt>Yazdıklarımı kim görüyor?</dt><dd><strong>Hiç kimse.</strong>Notlar Mac'indeki bir dosyada durur. Hesap da sunucu da yok. Tek istisna: Anımsatıcılar eşitlemesini sen açarsan görevlerin ve seans notların oraya da yazılır.</dd></div>
+<div><dt>Notlarım kaybolur mu?</dt><dd><strong>Uygulama her gün ve her güncellemeden önce bir kopya alır.</strong>Son 30 kopya Mac'inde durur, ayarlardan istediğine dönebilirsin. Diskin bozulma ihtimaline karşı Time Machine'i de açık tut.</dd></div>
+<div><dt>DEHB için mi yapıldı?</dt><dd><strong>Evet, DEHB düşünülerek tasarlandı.</strong>Nerede kaldığını unutmak, akla gelen bir düşüncenin peşine takılmak, süreyi yanlış tahmin etmek: tam bu anlarda devreye girer. Bir tedavi değil. Dört çalışmada, işe nasıl döneceğini kısaca planlayanlar araya giren işe daha rahat odaklandı. Bu çalışmalar DEHB'ye özel değildi. <a href="yarim-kalan-ise-donmek.html">Araştırmaları özetledik.</a></dd></div>
+  </dl>
+</section>
+
+<section id="contact" class="wrap block tight">
+  <h2>Cevabını bulamadın mı? Bize yaz.</h2>
+  <p class="lede">Lapsmap'i tek kişi geliştiriyor ve gelen her mesajı okuyor. Mesajlar GitHub'da herkese açık durur, kendine saklamak istediğini yazma. Özel bir şey için <a href="gizlilik.html">gizlilik sayfasındaki adresi</a> kullan.</p>
+  <ul class="topics"><li><a href="https://github.com/kazim-bayram/lapsmap-app/issues/new?template=question.yml">Soru sor</a></li><li><a href="https://github.com/kazim-bayram/lapsmap-app/issues/new?template=idea.yml">Bir şey öner</a></li><li><a href="https://github.com/kazim-bayram/lapsmap-app/issues/new?template=bug.yml">Sayfada ya da uygulamada bozuk bir şey bildir</a></li></ul>
+</section>
+
+<section id="list" class="end block">
+  <div class="wrap">
+    <div>
+      <h2>Çıkınca haberin olsun.</h2>
+      <p class="lede">Mac uygulaması henüz çıkmadı. Çıktığı gün GitHub sana yazabilir.</p>
+      <a class="btn" href="https://github.com/kazim-bayram/lapsmap-app/blob/main/README.tr.md">Proje sayfasını aç</a>
+    </div>
+    <div>
+      <ol><li>GitHub'a giriş yap, proje sayfasını aç.</li><li><span lang="en">Watch</span> düğmesine bas, <span lang="en">Custom</span>'ı seç.</li><li><span lang="en">Releases</span> kutusunu işaretle, <span lang="en">Apply</span>'a bas.</li></ol>
+      <p class="small">GitHub adın projeyi takip edenler arasında görünebilir. E-posta adresini biz hiç görmeyiz. <a href="gizlilik.html">Gizlilik</a></p>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Lapsmap</span><a href="demo.html">Uygulamayı dene</a><a href="#how">Nasıl çalışıyor?</a><a href="#insights">Sana ne gösteriyor?</a><a href="#faq">Sorular</a><a href="#contact">İletişim</a><a href="yarim-kalan-ise-donmek.html">Yarım kalan işe nasıl dönülür?</a><a href="pomodoro-dehbde-ise-yarar-mi.html">Pomodoro DEHB'de işe yarar mı?</a><a href="gizlilik.html">Gizlilik</a><a href="../" lang="en" hreflang="en">English</a></div></footer>
+<script src="../assets/try.js" type="module"></script>
+</body>
+</html>

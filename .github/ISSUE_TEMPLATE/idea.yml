@@ -1,0 +1,14 @@
+name: Idea / Öneri
+description: In English or Turkish. Türkçe ya da İngilizce yazabilirsin.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: moment
+    attributes:
+      label: When would it have helped you? / Hangi anda işine yarardı?
+      description: A real moment says more than a feature. / Yaşadığın bir an, özellik tarifinden daha çok şey anlatır.
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the app do? / Uygulama ne yapsın?

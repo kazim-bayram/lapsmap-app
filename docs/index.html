@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADHD-friendly Pomodoro timer for Mac | Lapsmap</title>
+<meta name="description" content="A Pomodoro timer for Mac that asks where you stopped, keeps the thoughts that distract you and shows how you really work. Try 5 minutes without signing up.">
+<link rel="canonical" href="https://kazim-bayram.github.io/lapsmap-app/">
+<link rel="alternate" hreflang="en" href="https://kazim-bayram.github.io/lapsmap-app/">
+<link rel="alternate" hreflang="tr" href="https://kazim-bayram.github.io/lapsmap-app/tr/">
+<link rel="alternate" hreflang="x-default" href="https://kazim-bayram.github.io/lapsmap-app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lapsmap">
+<meta property="og:title" content="What are you putting off right now?">
+<meta property="og:description" content="Type the task you're putting off. Start 5 minutes.">
+<meta property="og:url" content="https://kazim-bayram.github.io/lapsmap-app/">
+<meta property="og:image" content="https://kazim-bayram.github.io/lapsmap-app/assets/share-en.png">
+<meta property="og:image:alt" content="Lapsmap. What are you putting off right now?">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Lapsmap", "url": "https://kazim-bayram.github.io/lapsmap-app/", "publisher": {"@id": "https://kazim-bayram.github.io/lapsmap-app/#org"}}, {"@type": "Organization", "@id": "https://kazim-bayram.github.io/lapsmap-app/#org", "name": "Lapsmap", "url": "https://kazim-bayram.github.io/lapsmap-app/", "logo": "https://kazim-bayram.github.io/lapsmap-app/assets/icon-512.png"}, {"@type": "SoftwareApplication", "@id": "https://kazim-bayram.github.io/lapsmap-app/#app", "name": "Lapsmap", "url": "https://kazim-bayram.github.io/lapsmap-app/", "description": "A Pomodoro timer for Mac that asks where you stopped, keeps the thoughts that distract you and shows how you really work. Try 5 minutes without signing up.", "applicationCategory": "ProductivityApplication", "operatingSystem": "macOS 26", "inLanguage": ["en", "tr"], "image": "https://kazim-bayram.github.io/lapsmap-app/assets/icon-512.png", "publisher": {"@id": "https://kazim-bayram.github.io/lapsmap-app/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero">
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="assets/icon.svg" width="40" height="40" alt="">Lapsmap</a>
+    <nav aria-label="Site"><a href="demo.html">Demo</a><a class="more" href="#how">How it works</a><a class="more" href="#insights">What it shows you</a><a class="more" href="#faq">Questions</a><a class="more" href="#contact">Contact</a><a class="more" href="#list">Hear when it's out</a><a href="tr/" lang="tr" hreflang="tr">Türkçe</a></nav>
+  </header>
+  <main id="main" class="wrap try">
+    <div id="try" data-now="just now" data-over="Time's up. Where did you stop?" data-kept="{n} waiting. Back to work." data-done="Done" data-drop="No longer matters" data-sum="{n} of {m} no longer mattered. On your Mac this adds up, so you see how often a thought was worth chasing.">
+      <form id="ask" class="panel">
+        <h1><label for="task">What are you putting off right now?</label></h1>
+        <div class="line"><input id="task" type="text" maxlength="80" autocomplete="off" placeholder="e.g. chapter 3 of my thesis"><button class="dark">Start 5 minutes</button></div>
+        <p class="hint">When time's up it asks one thing: where did you stop? Open this page tomorrow and your answer will be here.</p>
+        <p>No account needed. What you type never leaves this browser.</p>
+        <noscript><p>This trial timer needs JavaScript turned on in your browser.</p></noscript>
+      </form>
+      <div id="run" class="panel" hidden>
+        <p id="run-task" class="task"></p>
+        <p id="clock" class="clock" role="timer">5:00</p>
+        <div class="line"><button id="early" class="dark" type="button">Finish early</button></div>
+        <form id="think"><label for="mind">Something on your mind?</label><div class="line"><input id="mind" type="text" maxlength="120" autocomplete="off" placeholder="e.g. when is the bill due?"><button class="plain">Keep it</button></div><p id="kept" role="status">Press Enter, keep working. It comes back when you finish.</p></form>
+        <p class="hint">Leave this tab open and go do it. The time also shows in the tab title.</p>
+      </div>
+      <form id="stop" class="panel" hidden>
+        <p id="stop-task" class="task"></p>
+        <h2><label for="note">Stop. Where are you?</label></h2>
+        <div class="line"><input id="note" type="text" maxlength="160" autocomplete="off" placeholder="e.g. 3.2 is done, the table is next"><button class="dark">Leave the note</button></div>
+        <p class="hint">Write what comes next, not what you did.</p>
+      </form>
+      <div id="back" class="panel" hidden>
+        <p class="task">You stopped here: <span id="back-task"></span></p>
+        <p id="said" class="said"></p>
+        <div id="minds" hidden><p class="task">While you worked, this came to mind:</p><ul></ul><p id="sum" role="status"></p></div>
+        <div class="line"><button id="again" class="dark" type="button">Carry on, 5 min</button><button id="clear" class="plain" type="button">Delete and start another</button></div>
+        <p id="close" class="hint">Now close the tab. Open it tomorrow or next week and this sentence will be here.</p>
+        <p class="hint">On your Mac, Lapsmap does this for every task separately. <a href="#list">Hear when it's out</a></p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section id="how" class="wrap block">
+  <h2>On your Mac, it asks so you don't have to remember.</h2>
+  <div class="shots">
+      <div class="shot"><div class="pic"><img src="assets/app-resume-en.webp" width="420" height="186" loading="lazy" alt="App window: 2 minutes left, wrap up. Where are you?"></div><div><h3>It asks 2 minutes before the bell.</h3><p>By the time a bell rings, your head is already somewhere else. So the question comes while the work is still in it. Type one sentence, press Enter and use the two minutes you have left.</p></div></div>
+      <div class="shot"><div class="pic"><img src="assets/app-box-en.webp" width="420" height="207" loading="lazy" alt="Top: a one-line box that says, When is the electricity bill due? Below: the list shown after the session, Why do cats purr and Buy a birthday present for Mom. Each has four buttons."></div><div><h3>Something else on your mind? Write it down, keep working.</h3><p>A bill, a birthday, a thing you suddenly want to look up. Press Shift+Option+Space, type one line, press Enter. The window you were working in stays put. When the session ends they are all waiting: do it, add it to today's plan, or let it go.</p></div></div>
+      <div class="shot"><div class="pic"><img src="assets/app-start-en.webp" width="380" height="227" loading="lazy" alt="App start screen. You stopped here: 3.2 is done. Next: find the source for the 2019 chart."></div><div><h3>Pick the task and your note sits above Start.</h3><p>Type "Thesis, chapter 3" and the last sentence you left there appears. You don't reread the whole document to work out what you did two days ago.</p></div></div>
+      <div class="shot"><div class="pic"><img src="assets/app-idle-en.webp" width="420" height="158" loading="lazy" alt="App window: you were away for 17 minutes. Should that time count as focus?"></div><div><h3>You went for tea and came back 17 minutes later.</h3><p>After 5 minutes without keyboard or mouse, the timer pauses itself. When you return it asks whether that was focus. Reading on paper? Count it. In the kitchen? Don't.</p></div></div>
+  </div>
+  <p class="small after">Real screens from the app. The notes are examples.</p>
+  <p class="after"><a class="btn" href="demo.html">Try the app in your browser</a></p>
+</section>
+
+<section id="insights" class="wrap block tight">
+  <h2>After a few weeks, you see how you really work.</h2>
+  <p class="lede">The numbers come from your own sessions and stay on your Mac. The ones below are examples.</p>
+  <div class="facts">
+    <div class="fact"><div><h3>When do I actually get work done?</h3><p>Your focus minutes, hour by hour. In this example about half of them fall between 9 and 12, so that is where the hard chapter goes. Email can have the afternoon.</p></div><img src="assets/app-hours-en.webp" width="416" height="212" loading="lazy" alt="Chart: focus by hour of the day, highest at 10 in the morning."></div>
+    <div class="fact"><div><h3>How far off are my time guesses?</h3><p>Say how long a task will take before you start. Here 40% of 71 guesses landed within 20% of the real time. Next week's plan can start from that.</p></div><img src="assets/app-guess-en.webp" width="416" height="152" loading="lazy" alt="Estimate accuracy: 40% of 71 estimates within 20%, plan accuracy 58%."></div>
+    <div class="fact"><div><h3>Did those thoughts matter?</h3><p>Everything you wrote in the box, counted. Here 57% no longer mattered once the session was over.</p></div><img src="assets/app-minds-en.webp" width="416" height="234" loading="lazy" alt="On your mind: 30 written down, 57% no longer matter, 23% done, 20% moved to the plan or a list."></div>
+    <div class="fact"><div><h3>When do I drift?</h3><p>If you let it, the app asks "Are you focused?" now and then. From your answers it works out whether you drift more at certain hours, after a certain minute or in one kind of work, and what pulls you away most. Every line says how many answers it rests on. With fewer than 20 answers it waits. If nothing stands out, it says that too.</p></div><img src="assets/app-profile-en.webp" width="416" height="356" loading="lazy" alt="How you work: in the mornings you drifted less, 13% against 50% at other times. You drifted more after minute 20, 63% against 25% before it. Most common reason: phone."></div>
+  </div>
+</section>
+
+<section class="wrap block tight">
+  <h2>Paper works too. Here's the difference.</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Paper works too. Here's the difference."><table>
+<thead><tr><td></td><th scope="col">Paper</th><th scope="col">Ordinary timer</th><th scope="col">Lapsmap</th></tr></thead>
+<tbody>
+<tr><th scope="row">Keeps a stray thought for you</th><td>If it's within reach</td><td>Usually not</td><td>Yes, from any app</td></tr>
+<tr><th scope="row">Asks where you stopped</th><td>No, you have to remember</td><td>Usually not</td><td>Yes, 2 min before the end</td></tr>
+<tr><th scope="row">Shows the note when you return</th><td>If you can find the paper</td><td>Usually not</td><td>Yes, by itself</td></tr>
+<tr><th scope="row">Pauses when you walk away</th><td>No</td><td>Some do</td><td>Yes, after 5 min</td></tr>
+<tr><th scope="row">Notices when you drift</th><td>No</td><td>Some block sites instead</td><td>If you let it ask now and then</td></tr>
+<tr><th scope="row">Tells you how long it usually takes</th><td>No</td><td>Usually not</td><td>Yes, after 5 similar tasks</td></tr>
+<tr><th scope="row">Where it runs</th><td>Anywhere</td><td>Mostly on phones</td><td>In your Mac's menu bar</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="faq" class="wrap block tight">
+  <h2>What you'd ask first</h2>
+  <dl class="qa">
+<div><dt>What does it cost?</dt><dd><strong>The timer, the notes, the thought box, the music, the game and the numbers shown above are free.</strong>No time limit and no subscription. The game stays off until you turn it on. The Long view will be a one-time payment: the same questions asked of a whole year, a report for every month, experiments on your own days, and a smart reminder.</dd></div>
+<div><dt>When can I use it?</dt><dd><strong>The demo works in your browser now.</strong><a href="demo.html">It has nearly every feature</a>, with invented data. We haven't announced a date for the Mac app yet. <a href="#list">Follow the project</a> and GitHub tells you when the first version is out.</dd></div>
+<div><dt>Which Mac do I need?</dt><dd><strong>One with macOS 26 or later.</strong>Lapsmap sits in the menu bar, so it's one click away while you work. It can open by itself when your Mac starts.</dd></div>
+<div><dt>Which languages does it speak?</dt><dd><strong>English and Turkish.</strong>It follows your Mac's language. You can also choose one in settings.</dd></div>
+<div><dt>What if 25 minutes is wrong for me?</dt><dd><strong>Start with 5, or carry on after 25.</strong>"Just 5 min" sits next to Start. When time's up you can add 5, 10 or 15 minutes instead of taking a break. The normal length is yours to set. <a href="does-pomodoro-work-for-adhd.html">What studies say about Pomodoro and ADHD.</a></dd></div>
+<div><dt>Will it nag me?</dt><dd><strong>The focus questions only come if you say yes.</strong>After your first session it asks for permission: for two weeks, up to four times a day, it asks "Are you focused?", once per session at most. Then it stops by itself. The smart reminder is off until you turn it on, and it shows up silently in the mini timer. You can turn both off in settings any time.</dd></div>
+<div><dt>Who sees what I write?</dt><dd><strong>Nobody.</strong>Notes live in a file on your Mac. There is no account and no server. One exception: if you turn on Reminders sync, your tasks and session notes are written there too.</dd></div>
+<div><dt>Can I lose my notes?</dt><dd><strong>The app makes a copy every day and before every update.</strong>It keeps the last 30 on your Mac, and you can go back to any of them in settings. Keep Time Machine on too, in case the disk itself breaks.</dd></div>
+<div><dt>Is it made for ADHD?</dt><dd><strong>Yes, it's designed around it.</strong>Forgetting where you were, chasing a stray thought, misjudging time: those are the moments it steps in. It isn't a treatment. In four studies, people who briefly planned their return found it easier to focus on what interrupted them. Those studies weren't specific to ADHD. <a href="get-back-to-work-after-an-interruption.html">We summed up the research.</a></dd></div>
+  </dl>
+</section>
+
+<section id="contact" class="wrap block tight">
+  <h2>Not answered here? Write to us.</h2>
+  <p class="lede">One person builds Lapsmap and reads every message. They are public on GitHub, so leave out anything you'd rather keep to yourself. For something private, use the <a href="privacy.html">address on the privacy page</a>.</p>
+  <ul class="topics"><li><a href="https://github.com/kazim-bayram/lapsmap-app/issues/new?template=question.yml">Ask a question</a></li><li><a href="https://github.com/kazim-bayram/lapsmap-app/issues/new?template=idea.yml">Suggest something</a></li><li><a href="https://github.com/kazim-bayram/lapsmap-app/issues/new?template=bug.yml">Report something broken, here or in the app</a></li></ul>
+</section>
+
+<section id="list" class="end block">
+  <div class="wrap">
+    <div>
+      <h2>Hear when it's out.</h2>
+      <p class="lede">The Mac app isn't out yet. GitHub can email you when it is.</p>
+      <a class="btn" href="https://github.com/kazim-bayram/lapsmap-app">Open the project page</a>
+    </div>
+    <div>
+      <ol><li>Sign in to GitHub and open the project page.</li><li>Choose Watch, then Custom.</li><li>Tick Releases and press Apply.</li></ol>
+      <p class="small">Your GitHub name can show up among the people who follow the project. We never see your email address. <a href="privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Lapsmap</span><a href="demo.html">Try the app</a><a href="#how">How it works</a><a href="#insights">What it shows you</a><a href="#faq">Questions</a><a href="#contact">Contact</a><a href="get-back-to-work-after-an-interruption.html">How to get back to a task after an interruption</a><a href="does-pomodoro-work-for-adhd.html">Does Pomodoro work for ADHD?</a><a href="privacy.html">Privacy</a><a href="tr/" lang="tr" hreflang="tr">Türkçe</a></div></footer>
+<script src="assets/try.js" type="module"></script>
+</body>
+</html>

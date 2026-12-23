@@ -1,0 +1,10 @@
+name: Question / Soru
+description: In English or Turkish. Türkçe ya da İngilizce yazabilirsin.
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know? / Ne öğrenmek istiyorsun?
+      description: Questions are public. / Soruları herkes görebilir.
+    validations: { required: true }
