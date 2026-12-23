@@ -10,6 +10,7 @@ What changed for the person using the app. Versions before 1.0 are not published
 - Suggests a smaller first step for work you left early three times in a row, a tag for a title you have used before, and a break after three drifts in ten minutes.
 - Shows when thoughts come to you, in which work, and which word keeps coming back.
 - If you like, asks once a day how you slept and looks for a link with your focus.
+- Settings > About links to the website, the privacy text and an email address.
 
 ## 0.8.1 (22 December 2026)
 - One name everywhere: the data folder, the settings and the Reminders list are called Lapsmap too.
